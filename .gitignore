@@ -1,0 +1,9 @@
+# Datos crudos (se descargan de Kaggle, no se suben)
+data/
+*.csv
+*.zip
+
+# Secretos y entorno de Python
+.env
+.venv/
+__pycache__/
