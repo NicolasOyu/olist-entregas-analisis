@@ -132,13 +132,14 @@ CREATE TABLE olist_order_payments (
  review_answer_timestamp: Marca de tiempo de la respuesta a la reseña del pedido.
  */
 CREATE TABLE olist_order_reviews (
-    review_id TEXT PRIMARY KEY,
+    review_id TEXT,
     order_id TEXT REFERENCES olist_orders(order_id),
     review_score INTEGER,
     review_comment_title TEXT,
     review_comment_message TEXT,
     review_creation_date TIMESTAMP,
-    review_answer_timestamp TIMESTAMP
+    review_answer_timestamp TIMESTAMP,
+    PRIMARY KEY (review_id, order_id)
 );
 --Tabla Olist_Product_Category_Name_Translation
 /*
