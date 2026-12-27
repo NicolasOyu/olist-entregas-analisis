@@ -20,8 +20,8 @@ The raw CSV files are not stored in this repository. To reproduce the project, d
 
 | Stage | Tools | Status |
 | --- | --- | --- |
-| 1. Load and understand the data | PostgreSQL, SQL | 🟡 In progress |
-| 2. Explore and find data quality issues | SQL | ⚪ Pending |
+| 1. Load and understand the data | PostgreSQL, SQL | ✅ Done |
+| 2. Explore and find data quality issues | SQL | 🟡 Next |
 | 3. Clean and transform | Python, pandas | ⚪ Pending |
 | 4. Dimensional model (star schema) | SQL | ⚪ Pending |
 | 5. Dashboard and findings | Power BI | ⚪ Pending |
@@ -31,7 +31,7 @@ The raw CSV files are not stored in this repository. To reproduce the project, d
 ```
 olist-entregas-analisis/
 ├── data/raw/         # Kaggle CSV files (ignored by Git)
-├── sql/              # Table creation, loading and exploration scripts
+├── sql/              # Table creation (01), loading (02) and exploration scripts
 └── docs/
     └── decisiones.md # Decision log (in Spanish)
 ```
