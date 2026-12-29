@@ -1,0 +1,93 @@
+// Modelo de datos del proyecto Olist (tablas tal como se cargaron en PostgreSQL)
+// Para verlo: copiar todo este texto y pegarlo en https://dbdiagram.io/d
+
+Table olist_customers {
+  customer_id text [pk, note: 'Un id por pedido, no por persona']
+  customer_unique_id text [note: 'Identifica a la persona: 2.997 personas tienen más de un customer_id (compraron más de una vez)']
+  customer_zip_code_prefix text [note: 'Texto: tiene ceros a la izquierda']
+  customer_city text
+  customer_state text
+}
+
+Table olist_orders {
+  order_id text [pk]
+  customer_id text [ref: > olist_customers.customer_id]
+  order_status text
+  order_purchase_timestamp timestamp
+  order_approved_at timestamp
+  order_delivered_carrier_date timestamp
+  order_delivered_customer_date timestamp
+  order_estimated_delivery_date timestamp
+}
+
+Table olist_order_items {
+  order_id text [ref: > olist_orders.order_id]
+  order_item_id integer [note: 'Número del artículo dentro del pedido: 1, 2, 3...']
+  product_id text [ref: > olist_products.product_id]
+  seller_id text [ref: > olist_sellers.seller_id]
+  shipping_limit_date timestamp
+  price numeric(10,2)
+  freight_value numeric(10,2)
+
+  indexes {
+    (order_id, order_item_id) [pk]
+  }
+}
+
+Table olist_order_payments {
+  order_id text [ref: > olist_orders.order_id]
+  payment_sequential integer [note: 'Medio de pago 1, 2, 3... del pedido']
+  payment_type text
+  payment_installments integer
+  payment_value numeric(10,2)
+
+  indexes {
+    (order_id, payment_sequential) [pk]
+  }
+}
+
+Table olist_order_reviews {
+  review_id text [note: 'Se repite: una reseña puede aplicar a varios pedidos']
+  order_id text [ref: > olist_orders.order_id]
+  review_score integer
+  review_comment_title text
+  review_comment_message text
+  review_creation_date timestamp
+  review_answer_timestamp timestamp
+
+  indexes {
+    (review_id, order_id) [pk]
+  }
+}
+
+Table olist_products {
+  product_id text [pk]
+  product_category_name text [ref: > olist_product_category_name_translation.product_category_name, note: 'FK creada el 2026-12-28 tras agregar 2 categorías sin traducción; 610 productos en NULL']
+  product_name_lenght integer
+  product_description_lenght integer
+  product_photos_qty integer
+  product_weight_g numeric
+  product_length_cm numeric
+  product_height_cm numeric
+  product_width_cm numeric
+}
+
+Table olist_sellers {
+  seller_id text [pk]
+  seller_zip_code_prefix text
+  seller_city text
+  seller_state text
+}
+
+Table olist_geolocation {
+  geolocation_zip_code_prefix text [note: 'Sin clave primaria: aún no se sabe qué identifica una fila']
+  geolocation_lat double
+  geolocation_lng double
+  geolocation_city text
+  geolocation_state text
+}
+
+Table olist_product_category_name_translation {
+  product_category_name text [pk]
+  product_category_name_english text
+}
